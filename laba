@@ -1,0 +1,45 @@
+#include <iostream>
+#include <cctype>
+
+using namespace std;
+
+int main() {
+    setlocale(LC_ALL, "ru");
+    int k;
+    cout << "Введите размер массива: ";
+    cin >> k;
+
+    char* arr = new char[k];
+    char* arr1 = new char[k];
+    char* arr2 = new char[k];
+    int index = 0;
+    char symb = 0;
+
+    cout << "Введите " << k << " символов: ";
+    for (int i = 0; i < k; ++i) {
+        cin >> arr[i];
+    }
+
+    for (int i = 0; i < k; ++i) {
+        if (isdigit(arr[i])) {
+            arr1[index++] = arr[i];
+        }
+        else {
+            arr2[symb++] = arr[i];
+        }
+    }
+
+    cout << "Преобразованный массив: ";
+    for (int i = 0; i < index; ++i) {
+        cout << arr1[i] << " ";
+    }
+    for (int i = 0; i < symb; ++i) {
+        cout << arr2[i] << " ";
+    }
+
+    delete[] arr;
+    delete[] arr1;
+    delete[] arr2;
+
+    return 0;
+}
